@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>İslam'ın Güzellikleri | Dijital Karargah</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <!-- Google Fonts (Arapça ve Türkçe uyumlu) -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet" />
+    <style>
+        /* ==============================
+                   RESET VE TEMEL DEĞİŞKENLER
+                ============================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #0b1a15;
+            --primary-mid: #122c22;
+            --gold: #d4af37;
+            --gold-soft: #f0dba7;
+            --gold-dark: #b8954a;
+            --text-light: #e0d6c8;
+            --text-muted: #a89f8f;
+            --border-gold: #b8954a55;
+            --shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
+            --radius: 24px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            background-color: var(--primary-dark);
+            background-image: radial-gradient(circle at 20% 30%, #1a3a2e 0%, #0b1a15 90%);
+            color: var(--text-light);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* ==============================
+                   ANA KAP
+                ============================== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(18, 34, 28, 0.88);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-gold);
+            border-radius: var(--radius);
+            padding: 20px 30px 40px;
+            box-shadow: var(--shadow), 0 0 0 1px #b8954a33;
+        }
+
+        /* ==============================
+                   NAVBAR (Gece/Gündüz Teması)
+                ============================== */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            padding: 10px 0 20px;
+            border-bottom: 1px solid var(--border-gold);
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: var(--gold-soft);
+        }
+
+        .logo i {
+            color: var(--gold);
+            margin-right: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px 25px;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: 0.3s;
+            border-bottom: 2px solid transparent;
+            padding-bottom: 5px;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold-soft);
+            border-bottom-color: var(--gold);
+        }
+
+        /* ==============================
+                   KARŞILAMA (HERO)
+                ============================== */
+        .hero {
+            text-align: center;
+            padding: 40px 10px 30px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2rem;
+            color: var(--gold-soft);
+            text-shadow: 0 2px 20px #b8954a33;
+        }
+
+        .hero h1 i {
+            color: var(--gold);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            margin-top: 10px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero .altin {
+            color: var(--gold);
+        }
+
+        .hero .selam {
+            font-size: 2rem;
+            font-weight: 300;
+            margin: 15px 0 5px;
+            color: var(--gold-soft);
+        }
+
+        /* ==============================
+                   BÖLÜM BAŞLIKLARI
+                ============================== */
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: var(--gold-soft);
+            text-align: center;
+            margin: 50px 0 20px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: var(--gold);
+            margin: 10px auto 0;
+            border-radius: 10px;
+        }
+
+        .section-sub {
+            text-align: center;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: -10px auto 30px;
+            font-size: 1.05rem;
+        }
+
+        /* ==============================
+                   KART GRİDİ
+                ============================== */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 15px;
+        }
+
+        .card {
+            background: #0f1d17;
+            border: 1px solid #1a352a;
+            border-radius: 20px;
+            padding: 28px 20px;
+            transition: 0.35s ease;
+            text-align: center;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+        }
+
+        .card:hover {
+            border-color: var(--gold-dark);
+            transform: translateY(-8px);
+            box-shadow: 0 16px 34px rgba(0, 0, 0, 0.7);
+        }
+
+        .card i {
+            font-size: 2.8rem;
+            color: var(--gold);
+            margin-bottom: 18px;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            color: var(--gold-soft);
+            margin-bottom: 8px;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.98rem;
+            line-height: 1.7;
+        }
+
+        /* ==============================
+                   ÖZEL BLOK (AYET / HADİS / ESMA)
+                ============================== */
+        .wisdom-block {
+            background: #0b1813;
+            border-left: 8px solid var(--gold);
+            border-radius: 18px;
+            padding: 25px 30px;
+            margin: 40px 0 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .wisdom-block .text {
+            flex: 2;
+            min-width: 220px;
+        }
+
+        .wisdom-block .text .label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .wisdom-block .text .content {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--gold-soft);
+            margin-top: 4px;
+        }
+
+        .wisdom-block .text .source {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-top: 6px;
+            font-style: italic;
+        }
+
+        .wisdom-block .aksiyon {
+            flex: 0 0 auto;
+        }
+
+        .btn-gold {
+            display: inline-block;
+            padding: 12px 28px;
+            background: var(--gold);
+            color: #0b1a15;
+            font-weight: 700;
+            border-radius: 60px;
+            border: 2px solid var(--gold);
+            transition: 0.3s;
+            text-decoration: none;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+
+        .btn-gold:hover {
+            background: transparent;
+            color: var(--gold);
+        }
+
+        .btn-outline-gold {
+            background: transparent;
+            color: var(--gold);
+            border-color: var(--gold-dark);
+        }
+
+        .btn-outline-gold:hover {
+            background: var(--gold);
+            color: #0b1a15;
+        }
+
+        /* ==============================
+                   NAMAZ VAKTİ TABLOSU
+                ============================== */
+        .vakit-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 12px;
+            background: #0b1813;
+            border-radius: 18px;
+            padding: 20px;
+            margin: 15px 0;
+            text-align: center;
+        }
+
+        .vakit-item {
+            background: #12221c;
+            padding: 12px 8px;
+            border-radius: 14px;
+            border: 1px solid #1a352a;
+        }
+
+        .vakit-item .vakit-adi {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .vakit-item .vakit-saat {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--gold-soft);
+        }
+
+        /* ==============================
+                   FOOTER
+                ============================== */
+        .footer {
+            margin-top: 50px;
+            padding-top: 25px;
+            border-top: 1px solid #1a352a;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .footer i {
+            color: var(--gold);
+        }
+
+        .footer a {
+            color: var(--gold-soft);
+            text-decoration: none;
+        }
+
+        /* ==============================
+                   MOBİL UYUM
+                ============================== */
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .hero .selam {
+                font-size: 1.6rem;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+            .navbar {
+                flex-direction: column;
+                align-items: center;
+                gap: 12px;
+            }
+            .nav-links {
+                justify-content: center;
+                gap: 12px 18px;
+            }
+            .wisdom-block {
+                flex-direction: column;
+                text-align: center;
+            }
+            .wisdom-block .text .content {
+                font-size: 1.2rem;
+            }
+            .vakit-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .vakit-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- ================================================================
+        NAVBAR
+        ================================================================ -->
+        <nav class="navbar">
+            <div class="logo"><i class="fas fa-mosque"></i> İslam'ın Güzellikleri</div>
+            <div class="nav-links">
+                <a href="#iman">İman</a>
+                <a href="#ibadet">İbadet</a>
+                <a href="#ahlak">Ahlak</a>
+                <a href="#bilim">Bilim</a>
+                <a href="#vakitler">Vakitler</a>
+            </div>
+        </nav>
+
+        <!-- ================================================================
+        HERO
+        ================================================================ -->
+        <section class="hero" id="ana">
+            <div class="selam">🌙 Selamün Aleyküm</div>
+            <h1>
+                <i class="fas fa-shield-halved"></i> 
+                İslam'ın <span class="altin">Sonsuz</span> Güzellikleri
+            </h1>
+            <p>
+                Bu karargah, Hz. Ömer'in adaleti, Metehan'ın stratejisi ve 
+                <span class="altin">Kur'an'ın ışığı</span> ile inşa edildi.
+            </p>
+            <p style="margin-top: 12px; font-size: 1rem; color: var(--text-muted);">
+                <i class="fas fa-quote-left" style="color: var(--gold);"></i> 
+                İslam, hayatın her alanına nüfuz eden ilahi bir sistemdir.
+                <i class="fas fa-quote-right" style="color: var(--gold);"></i>
+            </p>
+        </section>
+
+        <!-- ================================================================
+        BİLGELİK BLOĞU (AYET / HADİS / ESMA)
+        ================================================================ -->
+        <div class="wisdom-block" id="esmaBlock">
+            <div class="text">
+                <div class="label"><i class="fas fa-star"></i> GÜNÜN ESMA-ÜL HÜSNA'SI</div>
+                <div class="content" id="esmaIsim">El-Müheymin</div>
+                <div class="source" id="esmaAnlam">(Gözetip Koruyan)</div>
+            </div>
+            <div class="aksiyon">
+                <button class="btn-gold btn-outline-gold" id="yeniEsmaBtn"><i class="fas fa-arrow-rotate-right"></i> Yeni Esma</button>
+            </div>
+        </div>
+
+        <!-- ================================================================
+        BÖLÜM 1: İMAN
+        ================================================================ -->
+        <h2 class="section-title" id="iman"><i class="fas fa-heart" style="color: var(--gold);"></i> İman</h2>
+        <p class="section-sub">Kalbin huzuru, aklın iknasi ve ruhun teslimiyeti...</p>
+
+        <div class="card-grid">
+            <div class="card">
+                <i class="fas fa-star-and-crescent"></i>
+                <h3>Allah'a İman</h3>
+                <p>“O, gökleri ve yeri yaratandır.” (En'am, 101)</p>
+                <p style="margin-top:12px; font-size:0.9rem;">Kâinatın tek Yaratıcısı'na teslimiyet, imanın temelidir.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-book-open"></i>
+                <h3>Kur'an'a İman</h3>
+                <p>“Bu Kitap, kendisinde hiçbir şüphe olmayan bir rehberdir.” (Bakara, 2)</p>
+                <p style="margin-top:12px; font-size:0.9rem;">Son ilahi mesaj, insanlığa yol gösteren nur.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-praying-hands"></i>
+                <h3>Ahirete İman</h3>
+                <p>“Her canlı ölümü tadacaktır.” (Ali İmran, 185)</p>
+                <p style="margin-top:12px; font-size:0.9rem;">Bu dünya bir imtihan, asıl yurt ahirettir.</p>
+            </div>
+        </div>
+
+        <!-- ================================================================
+        BÖLÜM 2: İBADET
+        ================================================================ -->
+        <h2 class="section-title" id="ibadet"><i class="fas fa-pray" style="color: var(--gold);"></i> İbadet</h2>
+        <p class="section-sub">Kulluğun zirvesi, hayatın dengesi...</p>
+
+        <div class="card-grid">
+            <div class="card">
+                <i class="fas fa-clock"></i>
+                <h3>Namaz</h3>
+                <p>“Namaz, müminler üzerine vakitleri belirli bir farzdır.” (Nisa, 103)</p>
+                <p style="margin-top:12px; font-size:0.9rem;">Günde 5 vakit, Rab ile buluşma anı.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-hand-holding-heart"></i>
+                <h3>Zekat ve Sadaka</h3>
+                <p>“Namazı dosdoğru kılın, zekatı verin.” (Bakara, 43)</p>
+                <p style="margin-top:12px; font-size:0.9rem;">Mülk Allah'ındır, O'nun yolunda infak et.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-moon"></i>
+                <h3>Oruç</h3>
+                <p>“Ey iman edenler! Oruç sizden öncekilere farz kılındı.” (Bakara, 183)</p>
+                <p style="margin-top:12px; font-size:0.9rem;">Nefsi terbiye, takvayı artırma vesilesi.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-hiking"></i>
+                <h3>Hac</h3>
+                <p>“Yoluna gücü yetenlerin Kabe'yi ziyaret etmesi Allah'a bir borçtur.” (Ali İmran, 97)</p>
+                <p style="margin-top:12px; font-size:0.9rem;">Küresel kardeşlik ve teslimiyet zirvesi.</p>
+            </div>
+        </div>
+
+        <!-- ================================================================
+        BÖLÜM 3: AHLAK
+        ================================================================ -->
+        <h2 class="section-title" id="ahlak"><i class="fas fa-handshake" style="color: var(--gold);"></i> Ahlak</h2>
+        <p class="section-sub">Güzel ahlak, İslam'ın zirvesidir.</p>
+
+        <div class="card-grid">
+            <div class="card">
+                <i class="fas fa-scale-balanced"></i>
+                <h3>Adalet</h3>
+                <p>“Adaleti titizlikle ayakta tutun.” (Nisa, 135)</p>
+                <p style="margin-top:12px; font-size:0.9rem;">Hz. Ömer'in hayatı, adaletin canlı örneğidir.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-hand-holding-droplet"></i>
+                <h3>Merhamet</h3>
+                <p>“Merhamet etmeyene merhamet olunmaz.” (Hadis)</p>
+                <p style="margin-top:12px; font-size:0.9rem;">Rahman ve Rahim olan Allah'ın kulları, merhametlidir.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-people-arrows"></i>
+                <h3>Kardeşlik</h3>
+                <p>“Müminler ancak kardeştir.” (Hucurat, 10)</p>
+                <p style="margin-top:12px; font-size:0.9rem;">Irk, dil, renk ayrımı yok, sadece takva üstündür.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-face-smile"></i>
+                <h3>Hoşgörü ve Güler Yüz</h3>
+                <p>“Kolaylaştırın, zorlaştırmayın.” (Hadis)</p>
+                <p style="margin-top:12px; font-size:0.9rem;">Müslüman, güler yüzlü ve gönül alıcıdır.</p>
+            </div>
+        </div>
+
+        <!-- ================================================================
+        BÖLÜM 4: BİLİM VE DİJİTAL DURUŞ
+        ================================================================ -->
+        <h2 class="section-title" id="bilim"><i class="fas fa-microchip" style="color: var(--gold);"></i> Bilim ve Dijital Duruş</h2>
+        <p class="section-sub">İslam, bilgiyi ve teknolojiyi teşvik eder.</p>
+
+        <div class="card-grid">
+            <div class="card">
+                <i class="fas fa-flask"></i>
+                <h3>İlim ve Teknoloji</h3>
+                <p>“Allah, size bilmediklerinizi öğretti.” (Nisa, 113)</p>
+                <p style="margin-top:12px; font-size:0.9rem;">Müslümanlar, dijital dünyada da öncü olmalıdır.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-user-secret"></i>
+                <h3>Etik Hacker</h3>
+                <p>“İyilik ve takvada yardımlaşın.” (Maide, 2)</p>
+                <p style="margin-top:12px; font-size:0.9rem;">Siber güvenlik, adaletin dijital savunmasıdır.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-code"></i>
+                <h3>Açık Kaynak</h3>
+                <p>“İlmi yaymak, sadakanın en hayırlısıdır.” (İbni Mace)</p>
+                <p style="margin-top:12px; font-size:0.9rem;">Bu site, açık kaynak ruhuyla Müslümanlara hediyedir.</p>
+            </div>
+        </div>
+
+        <!-- ================================================================
+        NAMAZ VAKİTLERİ (ÖRNEK)
+        ================================================================ -->
+        <h2 class="section-title" id="vakitler"><i class="fas fa-clock"></i> Namaz Vakitleri</h2>
+        <p class="section-sub">İstanbul için örnek vakitler (19 Haziran 2026).</p>
+
+        <div class="vakit-grid" id="vakitGrid">
+            <div class="vakit-item"><div class="vakit-adi">İmsak</div><div class="vakit-saat">03:22</div></div>
+            <div class="vakit-item"><div class="vakit-adi">Güneş</div><div class="vakit-saat">05:18</div></div>
+            <div class="vakit-item"><div class="vakit-adi">Öğle</div><div class="vakit-saat">13:08</div></div>
+            <div class="vakit-item"><div class="vakit-adi">İkindi</div><div class="vakit-saat">17:14</div></div>
+            <div class="vakit-item"><div class="vakit-adi">Akşam</div><div class="vakit-saat">20:43</div></div>
+            <div class="vakit-item"><div class="vakit-adi">Yatsı</div><div class="vakit-saat">22:30</div></div>
+        </div>
+
+        <!-- ================================================================
+        FOOTER
+        ================================================================ -->
+        <footer class="footer">
+            <p>
+                <i class="fas fa-shield-halved"></i>  İslam'ın Güzellikleri | Dijital Karargah v3.0
+            </p>
+            <p style="margin-top: 6px;">
+                📌 “İslam basit değildir; İslam, hayatın ta kendisidir.”
+            </p>
+            <p style="margin-top: 8px; font-size: 0.8rem;">
+                <i class="fas fa-code"></i> Kod: Hz. Ömer & Metehan ruhuyla 
+                · <i class="fas fa-mosque"></i> Müslüman Etik Hacker
+            </p>
+        </footer>
+
+    </div>
+
+    <!-- ================================================================
+    JAVASCRIPT (INTERAKTİF ÖĞELER)
+    ================================================================ -->
+    <script>
+        (function() {
+            "use strict";
+
+            // ---------- 99 ESMA LİSTESİ (10 ÖRNEK) ----------
+            const esmaList = [
+                { isim: "Er-Rahman", anlam: "Esirgeyen" },
+                { isim: "Er-Rahim", anlam: "Bağışlayan" },
+                { isim: "El-Melik", anlam: "Mülkün Sahibi" },
+                { isim: "El-Kuddüs", anlam: "Kutsal" },
+                { isim: "Es-Selam", anlam: "Esenlik Veren" },
+                { isim: "El-Mümin", anlam: "Güven Veren" },
+                { isim: "El-Müheymin", anlam: "Gözetip Koruyan" },
+                { isim: "El-Aziz", anlam: "Güçlü ve Üstün" },
+                { isim: "El-Cebbar", anlam: "Dilediğini Yaptıran" },
+                { isim: "El-Mütekebbir", anlam: "Büyüklük Sahibi" }
+            ];
+
+            // DOM elemanları
+            const esmaIsimEl = document.getElementById('esmaIsim');
+            const esmaAnlamEl = document.getElementById('esmaAnlam');
+            const yeniEsmaBtn = document.getElementById('yeniEsmaBtn');
+
+            // ---------- 1. RASTGELE ESMA GÖSTER ----------
+            function gosterRastgeleEsma() {
+                const rastgele = esmaList[Math.floor(Math.random() * esmaList.length)];
+                esmaIsimEl.textContent = rastgele.isim;
+                esmaAnlamEl.textContent = `(${rastgele.anlam})`;
+            }
+
+            // ---------- 2. OLAY DİNLEYİCİ ----------
+            yeniEsmaBtn.addEventListener('click', gosterRastgeleEsma);
+
+            // ---------- 3. SAYFA YÜKLENİNCE ESMA GÖSTER ----------
+            window.addEventListener('DOMContentLoaded', gosterRastgeleEsma);
+
+        })();
+    </script>
+</body>
+</html>
